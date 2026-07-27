@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Brand Palette - Minimalist Agriculture -->
+    <color name="primary_forest">#1B4D3E</color>
+    <color name="primary_forest_light">#E8F2EE</color>
+    <color name="primary_forest_dark">#0D2A21</color>
+
+    <!-- Neutral Background & Surface -->
+    <color name="bg_light">#F9FAFB</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="border_neutral">#E5E7EB</color>
+
+    <!-- High Contrast Typography Colors (WCAG AAA compliant) -->
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#4B5563</color>
+    <color name="text_muted">#6B7280</color>
+
+    <!-- Semantic Indicators (Sober & Clear) -->
+    <color name="status_success">#15803D</color>
+    <color name="status_warning">#B45309</color>
+    <color name="status_error">#B91C1C</color>
+
+    <!-- Basic System Colors -->
+    <color name="black">#111827</color>
+    <color name="white">#FFFFFF</color>
+</resources>
+

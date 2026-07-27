@@ -1,0 +1,6 @@
+{
+  "name": "AgroConseil Togo",
+  "description": "Conseil agronomique intelligent et géolocalisé pour le choix des cultures au Togo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
