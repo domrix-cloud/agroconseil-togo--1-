@@ -16,6 +16,7 @@ import com.example.services.GeminiService
 import com.example.services.ParcelScanResult
 import com.example.services.LocationDetectionResult
 import com.example.services.LocationService
+import com.example.util.ApiKeyManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -60,6 +61,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _toastMessage = MutableStateFlow<String?>(null)
     val toastMessage: StateFlow<String?> = _toastMessage.asStateFlow()
 
+    private val _isSettingsDialogOpen = MutableStateFlow(false)
+    val isSettingsDialogOpen: StateFlow<Boolean> = _isSettingsDialogOpen.asStateFlow()
+
+    private val _hasValidApiKey = MutableStateFlow(false)
+    val hasValidApiKey: StateFlow<Boolean> = _hasValidApiKey.asStateFlow()
+
     init {
         val dao = AppDatabase.getDatabase(application).analysisDao()
         repository = AnalysisRepository(dao)
@@ -68,6 +75,20 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = emptyList()
         )
+        refreshApiKeyStatus()
+    }
+
+    fun refreshApiKeyStatus() {
+        _hasValidApiKey.value = ApiKeyManager.hasValidApiKey(getApplication())
+    }
+
+    fun openSettingsDialog() {
+        _isSettingsDialogOpen.value = true
+    }
+
+    fun closeSettingsDialog() {
+        _isSettingsDialogOpen.value = false
+        refreshApiKeyStatus()
     }
 
     fun setTab(index: Int) {
@@ -121,8 +142,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val result = _analysisResult.value ?: return
         val input = _plotInput.value
         viewModelScope.launch {
+            if (!ApiKeyManager.hasValidApiKey(getApplication())) {
+                _toastMessage.value = "Conseil : Configurez votre clé API Gemini dans les Paramètres pour activer le contrôle de véracité par IA."
+            }
             _isAiAuditing.value = true
-            val audit = GeminiService.auditParcelData(input, result)
+            val audit = GeminiService.auditParcelData(getApplication(), input, result)
             _aiAuditResult.value = audit
             _isAiAuditing.value = false
         }
@@ -130,8 +154,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun scanParcelImage(base64Image: String) {
         viewModelScope.launch {
+            if (!ApiKeyManager.hasValidApiKey(getApplication())) {
+                _toastMessage.value = "Conseil : Configurez votre clé API Gemini dans les Paramètres pour débloquer l'analyse visuelle par IA."
+            }
             _isScanningParcel.value = true
-            val scanRes = GeminiService.scanParcelImage(base64Image)
+            val scanRes = GeminiService.scanParcelImage(getApplication(), base64Image)
             _parcelScanResult.value = scanRes
             _isScanningParcel.value = false
         }

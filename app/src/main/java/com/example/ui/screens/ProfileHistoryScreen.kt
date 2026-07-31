@@ -59,11 +59,21 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.OutlinedButton
+import com.example.ui.theme.AgroSuccess
+import com.example.ui.theme.AgroWarning
+import com.example.util.ApiKeyManager
+
 @Composable
 fun ProfileHistoryScreen(
     historyList: List<AnalysisEntity>,
     onDeleteHistoryItem: (Int) -> Unit,
-    onViewDetail: (AnalysisEntity) -> Unit
+    onViewDetail: (AnalysisEntity) -> Unit,
+    hasValidApiKey: Boolean = false,
+    onOpenSettings: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var activeTab by remember { mutableStateOf(0) } // 0: Historique, 1: Conseils Saisonniers, 2: Contacts ICAT/ITRA
@@ -106,7 +116,7 @@ fun ProfileHistoryScreen(
 
                     Spacer(modifier = Modifier.width(16.dp))
 
-                    Column {
+                    Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "Espace Agriculteur Togo",
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
@@ -114,6 +124,66 @@ fun ProfileHistoryScreen(
                         Text(
                             text = "${historyList.size} analyse(s) de parcelle enregistrée(s)",
                             style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        )
+                    }
+                }
+            }
+        }
+
+        // Gemini API Settings Card
+        item {
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onOpenSettings() }
+                    .testTag("card_profile_api_key_settings"),
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = if (hasValidApiKey) AgroSuccess.copy(alpha = 0.15f) else AgroWarning.copy(alpha = 0.15f),
+                        modifier = Modifier.size(44.dp)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = if (hasValidApiKey) Icons.Default.AutoAwesome else Icons.Default.Key,
+                                contentDescription = "Clé Gemini",
+                                tint = if (hasValidApiKey) AgroSuccess else AgroWarning,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.width(14.dp))
+
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Clé API Gemini AI",
+                            style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+                        )
+                        Text(
+                            text = if (hasValidApiKey) "Clé configurée : ${ApiKeyManager.getMaskedApiKey(context)}" else "Aucune clé personnalisée - Cliquez pour configurer",
+                            style = MaterialTheme.typography.bodySmall.copy(
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        )
+                    }
+
+                    IconButton(
+                        onClick = onOpenSettings,
+                        modifier = Modifier.testTag("btn_profile_edit_key")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Settings,
+                            contentDescription = "Paramètres",
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 }
@@ -228,7 +298,7 @@ fun ProfileHistoryScreen(
 
                             Spacer(modifier = Modifier.height(6.dp))
                             Text(
-                                text = "📅 $dateFormatted | Sol: ${item.typeSol} | pH: ${item.phSol} | Sup: ${item.superficieHa} ha",
+                                text = "$dateFormatted | Sol: ${item.typeSol} | pH: ${item.phSol} | Sup: ${item.superficieHa} ha",
                                 style = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
                             )
 
@@ -239,7 +309,7 @@ fun ProfileHistoryScreen(
                                 modifier = Modifier.fillMaxWidth()
                             ) {
                                 Text(
-                                    text = "🏆 Top 3 : ${item.top3Cultures}",
+                                    text = "Top 3 : ${item.top3Cultures}",
                                     style = MaterialTheme.typography.labelMedium.copy(
                                         fontWeight = FontWeight.SemiBold,
                                         color = AgroGreen

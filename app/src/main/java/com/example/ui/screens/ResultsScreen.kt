@@ -189,7 +189,7 @@ fun ResultsScreen(
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
                     Text(
-                        text = "📤 Exportation & Partage du Rapport",
+                        text = "Exportation & Partage du Rapport",
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -273,7 +273,7 @@ fun ResultsScreen(
                     Spacer(modifier = Modifier.width(12.dp))
                     Column {
                         Text(
-                            text = "⚡ Action Immédiate Recommandée",
+                            text = "Action Immédiate Recommandée",
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -305,14 +305,14 @@ fun ResultsScreen(
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "🏆 TOP 3 Cultures Recommandées",
+                    text = "Top 3 Cultures Recommandées",
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground
                     )
                 )
 
-                val medals = listOf("🥇 Médaille d'Or", "🥈 Médaille d'Argent", "🥉 Médaille de Bronze")
+                val medals = listOf("Rang 1 - Recommandé", "Rang 2 - Recommandé", "Rang 3 - Recommandé")
                 val medalColors = listOf(Color(0xFFFFD700), Color(0xFFC0C0C0), Color(0xFFCD7F32))
 
                 result.cultures_recommandees.take(3).forEachIndexed { idx, crop ->
@@ -386,13 +386,13 @@ fun ResultsScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Text(
-                                    text = "📅 Semis : ${crop.saison_semis}",
+                                    text = "Semis : ${crop.saison_semis}",
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 )
                                  Text(
-                                    text = "💼 Débouché : ${crop.debouche.uppercase()}",
+                                    text = "Débouché : ${crop.debouche.uppercase()}",
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary
@@ -408,7 +408,7 @@ fun ResultsScreen(
         // Section 2: ANALYSE PARCELLE SUMMARY (Expandable)
         item {
             ExpandableSection(
-                title = "📊 1. Analyse de la Parcelle & Indicateurs",
+                title = "1. Analyse de la Parcelle & Indicateurs",
                 expanded = expandAnalysis,
                 onToggle = { expandAnalysis = !expandAnalysis }
             ) {
@@ -484,7 +484,7 @@ fun ResultsScreen(
         // Section 3: CULTURES RECOMMANDÉES (Expandable)
         item {
             ExpandableSection(
-                title = "🌿 2. Liste des Cultures Recommandées",
+                title = "2. Liste des Cultures Recommandées",
                 expanded = expandRecommended,
                 onToggle = { expandRecommended = !expandRecommended }
             ) {
@@ -554,7 +554,7 @@ fun ResultsScreen(
                                 if (crop.conseilsFertilisation.isNotBlank()) {
                                     Spacer(modifier = Modifier.height(6.dp))
                                     Text(
-                                        text = "💡 Fertilisation : ${crop.conseilsFertilisation}",
+                                        text = "Fertilisation : ${crop.conseilsFertilisation}",
                                         style = MaterialTheme.typography.labelSmall.copy(
                                             color = MaterialTheme.colorScheme.onSurface,
                                             fontWeight = FontWeight.SemiBold
@@ -571,7 +571,7 @@ fun ResultsScreen(
         // Section 4: CALENDRIER AGRICOLE (Expandable)
         item {
             ExpandableSection(
-                title = "📅 3. Calendrier des Semis & Récoltes",
+                title = "3. Calendrier des Semis & Récoltes",
                 expanded = expandCalendar,
                 onToggle = { expandCalendar = !expandCalendar }
             ) {
@@ -598,14 +598,14 @@ fun ResultsScreen(
                                         )
                                     )
                                     Text(
-                                        text = "🌱 Semis : ${crop.saison_semis}",
+                                        text = "Semis : ${crop.saison_semis}",
                                         style = MaterialTheme.typography.bodySmall.copy(
                                             color = MaterialTheme.colorScheme.primary,
                                             fontWeight = FontWeight.Medium
                                         )
                                     )
                                     Text(
-                                        text = "🌾 Récolte : ${crop.saison_recolte}",
+                                        text = "Récolte : ${crop.saison_recolte}",
                                         style = MaterialTheme.typography.bodySmall.copy(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -626,7 +626,7 @@ fun ResultsScreen(
         // Section 5: CONSEILS & ALERTES (Expandable)
         item {
             ExpandableSection(
-                title = "🛠️ 4. Conseils Techniques & Alertes",
+                title = "4. Conseils Techniques & Alertes",
                 expanded = expandConseils,
                 onToggle = { expandConseils = !expandConseils }
             ) {
@@ -683,7 +683,7 @@ fun ResultsScreen(
         // Section 6: CULTURES À ÉVITER (Expandable)
         item {
             ExpandableSection(
-                title = "⚠️ 5. Cultures à Éviter sur cette Parcelle",
+                title = "5. Cultures à Éviter sur cette Parcelle",
                 expanded = expandAvoided,
                 onToggle = { expandAvoided = !expandAvoided }
             ) {
@@ -968,7 +968,7 @@ fun AiVeracityAuditCard(
                 // Verifications list
                 if (audit.verificationsData.isNotEmpty()) {
                     Text(
-                        text = "🔍 Contrôle de véracité des paramètres :",
+                        text = "Contrôle de véracité des paramètres :",
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -977,7 +977,7 @@ fun AiVeracityAuditCard(
                     Spacer(modifier = Modifier.height(4.dp))
                     audit.verificationsData.forEach { verif ->
                         Row(modifier = Modifier.padding(vertical = 2.dp)) {
-                            Text("✓ ", color = AgroSuccess, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                            Text("• ", color = AgroSuccess, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                             Text(
                                 verif,
                                 style = MaterialTheme.typography.bodySmall.copy(
@@ -993,7 +993,7 @@ fun AiVeracityAuditCard(
                 if (audit.repartitionCulturesConseils.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "💡 Directives complémentaires par IA Gemini :",
+                        text = "Directives complémentaires par IA Gemini :",
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface

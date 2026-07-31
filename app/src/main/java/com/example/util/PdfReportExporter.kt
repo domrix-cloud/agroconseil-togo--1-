@@ -84,7 +84,7 @@ object PdfReportExporter {
             }
 
             // 2. Zone & Parcelle Details
-            canvas.drawText("📍 INFORMATION PARCELLE", 24f, currentY, sectionHeadingPaint)
+            canvas.drawText("INFORMATION PARCELLE", 24f, currentY, sectionHeadingPaint)
             currentY += 18f
 
             val dividerPaint = Paint().apply {
@@ -115,7 +115,7 @@ object PdfReportExporter {
             canvas.drawRoundRect(24f, currentY, (pageWidth - 24).toFloat(), currentY + 54f, 8f, 8f, bgActionPaint)
             canvas.drawRoundRect(24f, currentY, (pageWidth - 24).toFloat(), currentY + 54f, 8f, 8f, borderActionPaint)
 
-            canvas.drawText("⚡ ACTION IMMÉDIATE RECOMMANDÉE :", 36f, currentY + 20f, sectionHeadingPaint)
+            canvas.drawText("ACTION IMMÉDIATE RECOMMANDÉE :", 36f, currentY + 20f, sectionHeadingPaint)
 
             val actionTextPaint = TextPaint().apply {
                 color = Color.parseColor("#14532D")
@@ -136,16 +136,16 @@ object PdfReportExporter {
             currentY += 70f
 
             // 4. Top Recommended Crops
-            canvas.drawText("🏆 CULTURES RECOMMANDÉES (TOP 3)", 24f, currentY, sectionHeadingPaint)
+            canvas.drawText("CULTURES RECOMMANDÉES (TOP 3)", 24f, currentY, sectionHeadingPaint)
             currentY += 18f
             canvas.drawLine(24f, currentY, (pageWidth - 24).toFloat(), currentY, dividerPaint)
             currentY += 16f
 
             result.cultures_recommandees.take(3).forEachIndexed { index, crop ->
                 val medal = when (index) {
-                    0 -> "1. [OR]"
-                    1 -> "2. [ARGENT]"
-                    else -> "3. [BRONZE]"
+                    0 -> "1. [RANG 1]"
+                    1 -> "2. [RANG 2]"
+                    else -> "3. [RANG 3]"
                 }
                 canvas.drawText("$medal ${crop.nom} — Compatibilité : ${crop.scorePercentage}% (${crop.compatibilite})", 30f, currentY, bodyBoldPaint)
                 currentY += 14f
@@ -169,7 +169,7 @@ object PdfReportExporter {
 
             // 5. General Advice
             if (currentY < pageHeight - 150) {
-                canvas.drawText("🛠️ CONSEILS TECHNIQUES & FERTILISATION", 24f, currentY, sectionHeadingPaint)
+                canvas.drawText("CONSEILS TECHNIQUES & FERTILISATION", 24f, currentY, sectionHeadingPaint)
                 currentY += 18f
                 canvas.drawLine(24f, currentY, (pageWidth - 24).toFloat(), currentY, dividerPaint)
                 currentY += 16f
@@ -246,36 +246,32 @@ object PdfReportExporter {
 
     fun shareToWhatsApp(context: Context, result: AnalysisResult) {
         val message = buildString {
-            append("🌱 *RAPPORT AGRONOMIQUE - AGROCONSEIL TOGO*\n")
+            append("*RAPPORT AGRONOMIQUE - AGROCONSEIL TOGO*\n")
             if (result.ville_detectee.isNotBlank()) {
-                append("📍 *Localisation :* ${result.ville_detectee} (${result.zone_agroecologique})\n\n")
+                append("*Localisation :* ${result.ville_detectee} (${result.zone_agroecologique})\n\n")
             } else {
-                append("📍 *Zone Agroécologique :* ${result.zone_agroecologique}\n\n")
+                append("*Zone Agroécologique :* ${result.zone_agroecologique}\n\n")
             }
 
-            append("⚡ *ACTION IMMÉDIATE RECOMMANDÉE :*\n")
+            append("*ACTION IMMÉDIATE RECOMMANDÉE :*\n")
             append("${result.action_immediate}\n\n")
 
-            append("🏆 *TOP CULTURES RECOMMANDÉES :*\n")
+            append("*TOP CULTURES RECOMMANDÉES :*\n")
             result.cultures_recommandees.take(3).forEachIndexed { idx, crop ->
-                val emoji = when (idx) {
-                    0 -> "🥇"
-                    1 -> "🥈"
-                    else -> "🥉"
-                }
-                append("$emoji *${crop.nom}* (${crop.scorePercentage}% compatibilité)\n")
-                append("  • Semis : ${crop.saison_semis}\n")
-                append("  • Débouché : ${crop.debouche}\n")
+                val rankText = "Rang ${idx + 1}"
+                append("• *$rankText: ${crop.nom}* (${crop.scorePercentage}% compatibilité)\n")
+                append("  Semis : ${crop.saison_semis}\n")
+                append("  Débouché : ${crop.debouche}\n")
             }
 
             if (result.cultures_a_eviter.isNotEmpty()) {
-                append("\n⚠️ *CULTURES À ÉVITER :*\n")
+                append("\n*CULTURES À ÉVITER :*\n")
                 result.cultures_a_eviter.take(2).forEach {
                     append("• *${it.nom}* : ${it.raison}\n")
                 }
             }
 
-            append("\n📲 *Généré par l'application AgroConseil Togo*")
+            append("\n*Généré par l'application AgroConseil Togo*")
         }
 
         val sendIntent = Intent(Intent.ACTION_SEND).apply {

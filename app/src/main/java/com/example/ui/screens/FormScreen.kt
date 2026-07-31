@@ -112,7 +112,7 @@ fun FormScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "📍 Géolocalisation GPS",
+                                text = "Géolocalisation GPS",
                                 style = MaterialTheme.typography.titleMedium.copy(
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.primary

@@ -477,7 +477,7 @@ fun ScanScreen(
 
                         // Vegetation Status
                         Text(
-                            text = "🌱 État de la Végétation & Sol :",
+                            text = "État de la Végétation & Sol :",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
                         )
                         Spacer(modifier = Modifier.height(2.dp))
@@ -490,7 +490,7 @@ fun ScanScreen(
 
                         // Crops / Pests
                         Text(
-                            text = "🔬 Observation du Sol / Pousses :",
+                            text = "Observation du Sol / Pousses :",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
                         )
                         Spacer(modifier = Modifier.height(2.dp))
@@ -503,7 +503,7 @@ fun ScanScreen(
 
                         // Recommendations
                         Text(
-                            text = "💡 Recommandations Pratiques :",
+                            text = "Recommandations Pratiques :",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
                         )
                         Spacer(modifier = Modifier.height(4.dp))
@@ -518,7 +518,7 @@ fun ScanScreen(
 
                         // Suitable crops
                         Text(
-                            text = "🌽 Cultures Adaptées Détectées :",
+                            text = "Cultures Adaptées Détectées :",
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
                         )
                         Spacer(modifier = Modifier.height(6.dp))

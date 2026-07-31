@@ -1,8 +1,9 @@
 package com.example.services
 
-import com.example.BuildConfig
+import android.content.Context
 import com.example.data.model.AnalysisResult
 import com.example.data.model.PlotInput
+import com.example.util.ApiKeyManager
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.Dispatchers
@@ -45,18 +46,19 @@ object GeminiService {
 
     private val moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
 
-    suspend fun auditParcelData(plot: PlotInput, result: AnalysisResult): AiVeracityAudit = withContext(Dispatchers.IO) {
-        val apiKey = try {
-            BuildConfig.GEMINI_API_KEY
-        } catch (e: Exception) {
-            ""
-        }
+    suspend fun auditParcelData(
+        context: Context,
+        plot: PlotInput,
+        result: AnalysisResult,
+        customKey: String? = null
+    ): AiVeracityAudit = withContext(Dispatchers.IO) {
+        val apiKey = customKey?.takeIf { it.isNotBlank() } ?: ApiKeyManager.getApiKey(context)
 
-        if (apiKey.isBlank() || apiKey == "MY_GEMINI_API_KEY") {
+        if (apiKey.isBlank() || !ApiKeyManager.hasValidApiKey(context) && customKey.isNullOrBlank()) {
             return@withContext generateFallbackAudit(
                 plot = plot,
                 result = result,
-                note = "Vérification agronomique locale (Clé API Gemini non configurée dans Secrets Panel)."
+                note = "Vérification agronomique locale (Clé API Gemini non configurée par l'utilisateur)."
             )
         }
 
@@ -209,17 +211,15 @@ object GeminiService {
     }
 
     suspend fun scanParcelImage(
+        context: Context,
         base64Image: String,
-        mimeType: String = "image/jpeg"
+        mimeType: String = "image/jpeg",
+        customKey: String? = null
     ): ParcelScanResult = withContext(Dispatchers.IO) {
-        val apiKey = try {
-            BuildConfig.GEMINI_API_KEY
-        } catch (e: Exception) {
-            ""
-        }
+        val apiKey = customKey?.takeIf { it.isNotBlank() } ?: ApiKeyManager.getApiKey(context)
 
-        if (apiKey.isBlank() || apiKey == "MY_GEMINI_API_KEY") {
-            return@withContext generateFallbackScanResult("Analyse locale (Clé API Gemini non définie).")
+        if (apiKey.isBlank() || !ApiKeyManager.hasValidApiKey(context) && customKey.isNullOrBlank()) {
+            return@withContext generateFallbackScanResult("Analyse locale (Clé API Gemini non configurée par l'utilisateur).")
         }
 
         val prompt = """

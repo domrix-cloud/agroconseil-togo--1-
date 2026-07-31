@@ -60,11 +60,20 @@ import com.example.ui.theme.AgroEarth
 import com.example.ui.theme.AgroGreen
 import com.example.ui.theme.AgroGreenDark
 
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Key
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.OutlinedButton
+import com.example.ui.theme.AgroSuccess
+import com.example.ui.theme.AgroWarning
+
 @Composable
 fun HomeScreen(
     onStartForm: () -> Unit,
     onStartScan: () -> Unit = {},
-    onSelectZone: (String) -> Unit
+    onSelectZone: (String) -> Unit,
+    hasValidApiKey: Boolean = false,
+    onOpenSettings: () -> Unit = {}
 ) {
     var selectedZoneId by remember { mutableStateOf<String?>(null) }
 
@@ -75,6 +84,71 @@ fun HomeScreen(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        // API Key Prompt Banner (if key missing)
+        if (!hasValidApiKey) {
+            item {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onOpenSettings() }
+                        .testTag("home_api_key_banner"),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = CardDefaults.cardColors(containerColor = AgroWarning.copy(alpha = 0.12f)),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, AgroWarning.copy(alpha = 0.4f))
+                ) {
+                    Row(
+                        modifier = Modifier.padding(16.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Surface(
+                            shape = CircleShape,
+                            color = AgroWarning.copy(alpha = 0.2f),
+                            modifier = Modifier.size(44.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Icon(
+                                    imageVector = Icons.Default.Key,
+                                    contentDescription = "Clé API requise",
+                                    tint = AgroWarning,
+                                    modifier = Modifier.size(24.dp)
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.width(14.dp))
+
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Activer le diagnostic IA Gemini",
+                                style = MaterialTheme.typography.titleSmall.copy(
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                            )
+                            Spacer(modifier = Modifier.height(2.dp))
+                            Text(
+                                text = "Entrez votre clé API personnelle (gratuite sur AI Studio) pour débloquer le scan et l'audit IA.",
+                                style = MaterialTheme.typography.bodySmall.copy(
+                                    fontSize = 11.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.width(8.dp))
+
+                        Button(
+                            onClick = onOpenSettings,
+                            shape = RoundedCornerShape(10.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = AgroWarning),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 6.dp)
+                        ) {
+                            Text("Configurer", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                        }
+                    }
+                }
+            }
+        }
         // Hero Header Card
         item {
             Card(
@@ -142,7 +216,7 @@ fun HomeScreen(
                             modifier = Modifier.padding(horizontal = 8.dp)
                         ) {
                             Text(
-                                text = "🇹🇬 Adapté aux 5 zones agroécologiques du Togo",
+                                text = "Adapté aux 5 zones agroécologiques du Togo",
                                 style = MaterialTheme.typography.labelMedium.copy(
                                     color = Color.White,
                                     fontWeight = FontWeight.Bold
@@ -341,19 +415,19 @@ fun HomeScreen(
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Text(
-                                text = "🌱 Sols : ${zone.descriptionSol}",
+                                text = "Type de Sols : ${zone.descriptionSol}",
                                 style = MaterialTheme.typography.bodyMedium
                             )
                             Text(
-                                text = "🌧️ Pluviométrie : ${zone.pluviometrie}",
+                                text = "Pluviométrie : ${zone.pluviometrie}",
                                 style = MaterialTheme.typography.bodyMedium
                             )
                             Text(
-                                text = "📅 Pluies : ${zone.saisonsPluies}",
+                                text = "Saisons des Pluies : ${zone.saisonsPluies}",
                                 style = MaterialTheme.typography.bodyMedium
                             )
                             Text(
-                                text = "🌾 Cultures phares : ${zone.culturesPrincipales.joinToString(", ")}",
+                                text = "Cultures phares : ${zone.culturesPrincipales.joinToString(", ")}",
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, color = AgroGreen)
                             )
                         }
